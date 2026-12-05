@@ -575,14 +575,8 @@ static int panel_samsung_amb670yf07_1440_3216_dsc_probe(struct mipi_dsi_device *
 	ctx->dsc.dsc_version_major = 1;
 	ctx->dsc.dsc_version_minor = 2;
 
-	/* TODO: Pass slice_per_pkt = 2 */
 	ctx->dsc.slice_height = 36;
 	ctx->dsc.slice_width = 540;
-	/*
-	 * TODO: hdisplay should be read from the selected mode once
-	 * it is passed back to drm_panel (in prepare?)
-	 */
-	WARN_ON(1080 % ctx->dsc.slice_width);
 	ctx->dsc.slice_count = 1080 / ctx->dsc.slice_width;
 	ctx->dsc.bits_per_component = 10;
 	ctx->dsc.bits_per_pixel = 8 << 4; /* 4 fractional bits */
